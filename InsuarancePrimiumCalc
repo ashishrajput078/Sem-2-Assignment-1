@@ -1,0 +1,75 @@
+import java.util.*;
+
+public class insurance {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Vehicle Type (Domestic/Commercial): ");
+        String word = sc.next();
+
+        System.out.print("Enter Vehicle Value (Rate): ");
+        float rate = sc.nextFloat();
+
+        System.out.print("Enter Claim Status (0 = No Claim, 1 = Claim): ");
+        int claim = sc.nextInt();
+
+        float percentage_amount = 0f;
+        float tbd = 0f;   // total before discount
+        float ncb = 0f;   // no claim bonus
+        float fp = 0f;    // final premium
+        int pc = 50;      // processing charge
+
+        // ================= DOMESTIC =================
+        if (word.equalsIgnoreCase("Domestic")) {
+
+            if (rate < 100000) {
+                percentage_amount = 0.3f / 100 * rate;
+            } else if (rate < 200000) {
+                percentage_amount = 0.25f / 100 * rate;
+            } else {
+                percentage_amount = 0.5f / 100 * rate;
+            }
+
+            tbd = percentage_amount + pc;
+
+            if (claim == 0) {
+                ncb = 10.0f / 100 * tbd;
+                fp = tbd - ncb;
+                System.out.print("Final Premium = ");
+                System.out.printf("%.2f\n", fp);
+            } else {
+                System.out.print("Total Premium = ");
+                System.out.printf("%.2f\n", tbd);
+            }
+        }
+
+        // ================= COMMERCIAL =================
+        else if (word.equalsIgnoreCase("Commercial")) {
+
+            if (rate < 250000) {
+                percentage_amount = 0.5f / 100 * rate;
+            } else {
+                percentage_amount = 0.75f / 100 * rate;
+            }
+
+            tbd = percentage_amount + 80;
+
+            if (claim == 0) {
+                ncb = 15.0f / 100 * tbd;
+                fp = tbd - ncb;
+                System.out.print("Final Premium = ");
+                System.out.printf("%.2f\n", fp);
+            } else {
+                System.out.print("Total Premium = ");
+                System.out.printf("%.2f\n", tbd);
+            }
+        }
+
+        else {
+            System.out.println("❌ Invalid Vehicle Type! Enter Domestic or Commercial only.");
+        }
+
+        sc.close();
+    }
+}
